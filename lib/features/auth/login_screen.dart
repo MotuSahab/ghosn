@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../home/home_screen.dart';
+import '../../core/widgets/bottom_navigation.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -39,9 +39,15 @@ class LoginScreen extends StatelessWidget {
               // Email Field
               TextField(
                 style: const TextStyle(color: AppColors.white),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: "Email",
-                  hintStyle: TextStyle(color: AppColors.grey),
+                  hintStyle: const TextStyle(color: AppColors.grey),
+                  filled: true,
+                  fillColor: AppColors.card,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
               ),
 
@@ -51,10 +57,19 @@ class LoginScreen extends StatelessWidget {
               TextField(
                 obscureText: true,
                 style: const TextStyle(color: AppColors.white),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: "Password",
-                  hintStyle: TextStyle(color: AppColors.grey),
-                  suffixIcon: Icon(Icons.visibility_off, color: AppColors.grey),
+                  hintStyle: const TextStyle(color: AppColors.grey),
+                  filled: true,
+                  fillColor: AppColors.card,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide.none,
+                  ),
+                  suffixIcon: const Icon(
+                    Icons.visibility_off,
+                    color: AppColors.grey,
+                  ),
                 ),
               ),
 
@@ -80,11 +95,20 @@ class LoginScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 58,
                 child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.gold,
+                    foregroundColor: Colors.black,
+                    elevation: 8,
+                    shadowColor: AppColors.gold,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                  ),
                   onPressed: () {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const HomeScreen(),
+                        builder: (context) => const BottomNavigation(),
                       ),
                     );
                   },
